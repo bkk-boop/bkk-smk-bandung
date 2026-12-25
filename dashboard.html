@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — BKK SMK PU Negeri Bandung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="dash-layout">
+    <aside class="sidebar">
+      <a href="index.html" class="brand">BKK<span>Bandung</span></a>
+      <nav id="sideNav"></nav>
+    </aside>
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="dash-user">
+          <span id="userInfo" class="muted"></span>
+          <button class="btn btn-sm btn-outline" id="logoutBtn">Logout</button>
+        </div>
+      </header>
+      <main id="content" class="dash-content"></main>
+    </div>
+  </div>
+
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <button class="modal-close" id="editModalClose">&times;</button>
+      <div id="editModalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/dashboard-alumni.js"></script>
+  <script src="js/dashboard-perusahaan.js"></script>
+  <script src="js/dashboard-admin.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

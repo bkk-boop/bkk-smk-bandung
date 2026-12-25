@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BKK SMK Pekerjaan Umum Negeri Bandung — Bursa Kerja Khusus</title>
+  <meta name="description" content="Bursa Kerja Khusus SMK Pekerjaan Umum Negeri Bandung: temukan lowongan kerja terbaru dan hubungkan alumnus dengan perusahaan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="brand">BKK<span>Bandung</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="lowongan.html">Lowongan</a></li>
+        <li><a href="tentang.html">Tentang BKK</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+        <li><a href="login.html" class="btn btn-sm">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Bursa Kerja Khusus<br>SMK Pekerjaan Umum Negeri Bandung</h1>
+      <p>Jembatan antara alumnus dan dunia industri. Temukan lowongan kerja terbaru, lamar langsung, dan kembangkan kariermu.</p>
+      <a href="lowongan.html" class="btn">Lihat Lowongan</a>
+      <a href="register.html" class="btn btn-outline">Daftar Alumni</a>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-value" id="statLowongan">-</span><span class="stat-label">Lowongan Tayang</span></div>
+        <div class="stat"><span class="stat-value">3</span><span class="stat-label">Peran: Alumni, Perusahaan, Admin</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Lowongan Terbaru</h2>
+        <p class="muted">Lowongan yang sudah disetujui admin BKK</p>
+      </div>
+      <div class="grid" id="latestLowongan"><p class="muted">Memuat lowongan...</p></div>
+      <div style="text-align:center; margin-top:24px;">
+        <a href="lowongan.html" class="btn btn-outline">Lihat Semua Lowongan</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;">
+    <div class="container">
+      <div class="section-title"><h2>Bagi Siapa Website Ini?</h2></div>
+      <div class="grid">
+        <div class="card"><div class="card-body">
+          <h3>Untuk Alumni</h3>
+          <p class="muted">Buat akun, upload CV, jelajahi lowongan, dan lamar langsung lewat website. Pantau status lamaranmu kapan saja.</p>
+          <a href="register.html">Daftar sebagai Alumni &rarr;</a>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3>Untuk Perusahaan</h3>
+          <p class="muted">Daftarkan perusahaanmu, posting lowongan, dan terima pelamar dari alumni SMK Pekerjaan Umum Negeri Bandung.</p>
+          <a href="register.html">Daftarkan Perusahaan &rarr;</a>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3>Untuk Admin BKK</h3>
+          <p class="muted">Kelola lowongan, approvel lowongan perusahaan, pantau data alumni & perusahaan, dan lihat statistik melalui dashboard.</p>
+          <a href="login.html">Login Admin &rarr;</a>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> BKK SMK Pekerjaan Umum Negeri Bandung</p>
+    </div>
+  </footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak — BKK SMK PU Negeri Bandung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="brand">BKK<span>Bandung</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="lowongan.html">Lowongan</a></li>
+        <li><a href="tentang.html">Tentang BKK</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+        <li><a href="login.html" class="btn btn-sm">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Hubungi Kami</h2>
+        <p class="muted">Punya pertanyaan seputar lowongan atau pendaftaran? Kirim pesan melalui form di bawah.</p>
+      </div>
+      <form id="kontakForm" class="card form-card">
+        <div class="form-group">
+          <label for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" name="nama" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Aktif</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="pesan">Pesan</label>
+          <textarea id="pesan" name="pesan" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-block">Kirim Pesan</button>
+        <div class="form-msg" id="kontakMsg"></div>
+      </form>
+      <p class="muted" style="text-align:center;">Pesan Anda akan tersimpan dan ditindaklanjuti oleh admin BKK.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> BKK SMK Pekerjaan Umum Negeri Bandung</p>
+    </div>
+  </footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/kontak.js"></script>
+</body>
+</html>
