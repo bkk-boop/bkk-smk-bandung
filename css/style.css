@@ -38,8 +38,9 @@ h1, h2, h3 { line-height: 1.3; }
   z-index: 50;
 }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.brand { font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); }
+.brand { font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 10px; }
 .brand span { color: var(--accent); }
+.brand-logo { width: 40px; height: 40px; object-fit: contain; border-radius: 50%; background: #fff; flex-shrink: 0; }
 .brand:hover { text-decoration: none; }
 .nav-menu { display: flex; align-items: center; gap: 24px; list-style: none; }
 .nav-menu a { color: var(--text); font-weight: 500; font-size: 0.95rem; }
@@ -207,7 +208,7 @@ td .btn { margin-right: 6px; }
   padding: 24px 16px;
   flex-shrink: 0;
 }
-.sidebar .brand { color: #fff; display: block; margin-bottom: 28px; }
+.sidebar .brand { color: #fff; margin-bottom: 28px; }
 .sidebar .brand span { color: var(--accent); }
 .side-link {
   display: block;
@@ -241,6 +242,17 @@ td .btn { margin-right: 6px; }
 .stat-card .stat-label { color: var(--muted); font-size: 0.85rem; }
 .chart-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
 .chart-box h3 { margin-bottom: 12px; }
+
+/* ===== Chart 3D (kolom isometrik, tanpa library) ===== */
+.ch3d { padding: 8px 0 0; }
+.ch3d-bars { display: flex; align-items: flex-end; gap: 20px; height: 190px; padding: 34px 12px 0; border-bottom: 2px solid var(--border); }
+.ch3d-item { flex: 1; height: 100%; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.ch3d-col { width: 44px; max-width: 70%; position: relative; background: var(--ch3d-front, var(--primary)); border-radius: 2px 2px 0 0; }
+.ch3d-col::before { content: ''; position: absolute; top: -11px; left: 6px; right: -6px; height: 11px; background: var(--ch3d-top, #60a5fa); transform: skewX(-45deg); }
+.ch3d-col::after { content: ''; position: absolute; top: -11px; right: -11px; bottom: 0; width: 11px; background: var(--ch3d-side, var(--primary-dark)); transform: skewY(-45deg); }
+.ch3d-val { position: absolute; top: -34px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; font-weight: 700; color: var(--text); white-space: nowrap; }
+.ch3d-xlabels { display: flex; gap: 20px; padding: 8px 12px 0; }
+.ch3d-xlabels span { flex: 1; min-width: 0; text-align: center; font-size: 0.75rem; color: var(--muted); overflow-wrap: anywhere; }
 
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
