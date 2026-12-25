@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Pengguna — BKK SMK PU Negeri Bandung</title>
+  <meta name="description" content="Panduan penggunaan website BKK SMK Pekerjaan Umum Negeri Bandung untuk alumni, perusahaan, dan admin.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="brand"><img src="assets/logo.png" alt="Logo BKK SMK PU" class="brand-logo">BKK <span>SMK PU</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="lowongan.html">Lowongan</a></li>
+        <li><a href="tentang.html">Tentang BKK</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+        <li><a href="panduan.html">Panduan</a></li>
+        <li><a href="login.html" class="btn btn-sm">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Panduan Pengguna</h2>
+        <p class="muted">Website BKK SMK Pekerjaan Umum Negeri Bandung — panduan untuk <strong>Alumni</strong>, <strong>Perusahaan</strong>, dan <strong>Admin</strong></p>
+      </div>
+
+      <!-- ===== ALUMNI ===== -->
+      <h2>A. Panduan Alumni</h2>
+      <div class="card" style="margin-bottom:32px;"><div class="card-body">
+        <h3>A1. Registrasi Akun Alumni</h3>
+        <ol class="muted" style="padding-left:20px;">
+          <li>Buka halaman <strong>Register</strong> (tautan *Daftar Alumni* di Beranda atau *Daftar di sini* di halaman Login).</li>
+          <li>Pilih peran <strong>Alumni</strong>.</li>
+          <li>Isi data wajib: nama lengkap, NIK, tahun lulus, jurusan, email aktif, password (min. 8 karakter), nomor HP/WA, alamat, dan <strong>upload CV</strong> (PDF/DOC/DOCX, maks. 1 MB).</li>
+          <li>Klik <strong>Daftar</strong>. Akun langsung aktif.</li>
+        </ol>
+        <h3>A2. Login &amp; Logout</h3>
+        <ol class="muted" style="padding-left:20px;">
+          <li>Buka halaman <strong>Login</strong>, pilih <strong>Alumni</strong>.</li>
+          <li>Masukkan email dan password, klik <strong>Login</strong>.</li>
+          <li>Untuk keluar, klik <strong>Logout</strong> di kanan atas dashboard.</li>
+        </ol>
+        <h3>A3. Edit Profil &amp; Upload Ulang CV</h3>
+        <p class="muted">Di dashboard, buka <strong>Profil Saya</strong>. Ubah data yang diperlukan (nama, tahun lulus, no. HP, alamat, jurusan). Email dan NIK tidak dapat diubah. Untuk mengganti CV, pilih file baru (maks. 1 MB) lalu klik <strong>Simpan Perubahan</strong>.</p>
+        <h3>A4. Mencari &amp; Melihat Lowongan</h3>
+        <p class="muted">Lowongan bisa dilihat <strong>tanpa login</strong> di halaman <strong>Lowongan</strong>. Gunakan kotak pencarian (posisi, perusahaan, lokasi) dan filter jenis pekerjaan. Klik <strong>Lihat Detail</strong> untuk melihat deskripsi, kualifikasi, formasi, lokasi, gaji, deadline, dan dokumen.</p>
+        <h3>A5. Melamar Lowongan</h3>
+        <ol class="muted" style="padding-left:20px;">
+          <li>Login sebagai alumni, buka <strong>Lowongan Kerja</strong> di dashboard (atau halaman publik Lowongan → detail → <strong>Lamar Sekarang</strong>).</li>
+          <li>Klik <strong>Lamar Sekarang</strong>. Data diri dan link CV otomatis terkirim ke perusahaan dan tercatat di admin.</li>
+          <li>Kamu akan mendapat <strong>notifikasi email</strong> saat lamaran masuk. Satu lowongan hanya bisa dilamar <strong>sekali</strong>.</li>
+        </ol>
+        <h3>A6. Memantau Status Lamaran</h3>
+        <p class="muted">Buka <strong>Lamaran Saya</strong> di dashboard. Perubahan status juga dikirim ke email-mu.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Status</th><th>Arti</th></tr></thead>
+          <tbody>
+            <tr><td>Dikirim</td><td>Lamaran sudah terkirim, menunggu ditinjau perusahaan</td></tr>
+            <tr><td>Dilihat</td><td>Lamaran sudah dilihat perusahaan</td></tr>
+            <tr><td>Diproses</td><td>Lamaran sedang diproses perusahaan</td></tr>
+            <tr><td>Diterima</td><td>Lamaran diterima perusahaan</td></tr>
+            <tr><td>Ditolak</td><td>Lamaran ditolak perusahaan</td></tr>
+          </tbody>
+        </table></div>
+      </div></div>
+
+      <!-- ===== PERUSAHAAN ===== -->
+      <h2>B. Panduan Perusahaan</h2>
+      <div class="card" style="margin-bottom:32px;"><div class="card-body">
+        <h3>B1. Registrasi Akun Perusahaan</h3>
+        <p class="muted">Buka halaman <strong>Register</strong>, pilih peran <strong>Perusahaan</strong>, isi: nama perusahaan/instansi, email aktif, password (min. 8 karakter), nomor HP/kontak person, alamat perusahaan, bidang industri, dan website/Instagram. Klik <strong>Daftar</strong> — akun langsung aktif.</p>
+        <h3>B2. Login &amp; Logout</h3>
+        <p class="muted">Buka halaman <strong>Login</strong>, pilih <strong>Perusahaan</strong>, masukkan email dan password. Klik <strong>Logout</strong> untuk keluar.</p>
+        <h3>B3. Edit Profil Perusahaan</h3>
+        <p class="muted">Di dashboard, buka <strong>Profil Perusahaan</strong> untuk mengubah nama perusahaan, no. HP/kontak person, alamat, bidang industri, dan website/Instagram. Email tidak dapat diubah.</p>
+        <h3>B4. Posting Lowongan</h3>
+        <ol class="muted" style="padding-left:20px;">
+          <li>Di dashboard, buka <strong>Lowongan Saya</strong> → klik <strong>+ Tambah Lowongan</strong>.</li>
+          <li>Isi: posisi/jabatan, deskripsi pekerjaan, kualifikasi &amp; persyaratan, jumlah formasi, lokasi penempatan, jenis pekerjaan, kisaran gaji, deadline pelamaran, dan persyaratan dokumen.</li>
+          <li>Klik <strong>Simpan Lowongan</strong>.</li>
+          <li><strong>Penting:</strong> lowongan berstatus <strong>Pending</strong> dan baru tayang setelah <strong>disetujui admin BKK</strong>. Kamu mendapat notifikasi email atas keputusan admin.</li>
+        </ol>
+        <h3>B5. Mengelola Lowongan</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Status</th><th>Arti</th></tr></thead>
+          <tbody>
+            <tr><td>Pending</td><td>Menunggu persetujuan admin</td></tr>
+            <tr><td>Tayang</td><td>Sudah disetujui dan tampil di halaman publik</td></tr>
+            <tr><td>Ditutup</td><td>Sudah ditutup oleh perusahaan/admin</td></tr>
+            <tr><td>Ditolak</td><td>Ditolak admin</td></tr>
+          </tbody>
+        </table></div>
+        <p class="muted" style="margin-top:12px;">Aksi yang tersedia: <strong>Edit</strong> (mengubah informasi lowongan), <strong>Tutup</strong> (menutup lowongan sebelum deadline), <strong>Hapus</strong> (menghapus lowongan <strong>beserta semua lamarannya</strong> — tidak dapat dibatalkan).</p>
+        <h3>B6. Melihat Pelamar &amp; Mengupdate Status</h3>
+        <p class="muted">Buka <strong>Pelamar</strong> di dashboard. Tabel berisi nama alumni, jurusan, lowongan, email, no. HP, dan <strong>link CV</strong> alumni. Ubah status lamaran lewat dropdown (dikirim, dilihat, diproses, diterima, ditolak) — alumni otomatis mendapat notifikasi email.</p>
+      </div></div>
+
+      <!-- ===== ADMIN ===== -->
+      <h2>C. Panduan Admin</h2>
+      <div class="card" style="margin-bottom:32px;"><div class="card-body">
+        <h3>C1. Login Admin</h3>
+        <p class="muted">Buka halaman <strong>Login</strong>, pilih <strong>Admin</strong>, masukkan email dan password admin (akun dibuat manual oleh BKK di Google Sheet). Menu dashboard: Statistik, Approval Lowongan, Semua Lowongan, Data Alumni, Data Perusahaan, Rekap Lamaran, Pesan Kontak.</p>
+        <h3>C2. Dashboard Statistik</h3>
+        <p class="muted"><strong>Card:</strong> jumlah alumni, perusahaan, lowongan tayang, pending approval, total lamaran. <strong>Chart:</strong> donut lamaran per status, batang lowongan per jenis pekerjaan, dan kolom 3D alumni per jurusan &amp; tahun lulus.</p>
+        <h3>C3. Approval Lowongan</h3>
+        <p class="muted">Buka <strong>Approval Lowongan</strong>, periksa lowongan <strong>Pending</strong>, lalu klik <strong>Setujui</strong> (lowongan langsung tayang) atau <strong>Tolak</strong>. Perusahaan otomatis mendapat notifikasi email.</p>
+        <h3>C4. Kelola Semua Lowongan</h3>
+        <p class="muted">Di <strong>Semua Lowongan</strong>, kamu bisa Setujui/Tolak lowongan pending, <strong>Edit</strong> lowongan apa pun, dan <strong>Hapus</strong> lowongan beserta lamarannya.</p>
+        <h3>C5. Kelola Data Alumni &amp; Perusahaan</h3>
+        <p class="muted">Di <strong>Data Alumni</strong> dan <strong>Data Perusahaan</strong>: <strong>Nonaktifkan/Aktifkan</strong> akun (akun nonaktif tidak bisa login), <strong>Hapus</strong> akun (data terkait lowongan/lamaran juga terhapus — gunakan dengan hati-hati), dan lihat <strong>link CV</strong> alumni.</p>
+        <h3>C6. Rekap Semua Lamaran</h3>
+        <p class="muted">Menu <strong>Rekap Lamaran</strong> menampilkan seluruh riwayat lamaran: alumni, lowongan, status, dan tanggal.</p>
+        <h3>C7. Pesan Kontak</h3>
+        <p class="muted">Menu <strong>Pesan Kontak</strong> menampilkan pesan dari halaman Kontak (nama, email, isi pesan, tanggal).</p>
+        <h3>C8. Membuat Akun Admin Baru (teknis)</h3>
+        <p class="muted">Akun admin tidak bisa dibuat lewat halaman publik. Tambahkan baris baru di tab <code>admin</code> pada Google Sheet dengan: <code>id</code>, <code>nama</code>, <code>email</code>, dan <code>password</code> dalam <strong>format hash</strong>. Buat hash dengan fungsi <code>buatHashPassword</code> di project Google Apps Script <strong>BKK Backend</strong>, lalu salin hasilnya ke kolom <code>password</code>.</p>
+      </div></div>
+
+      <!-- ===== FAQ ===== -->
+      <h2>D. FAQ &amp; Troubleshooting</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Masalah</th><th>Solusi</th></tr></thead>
+        <tbody>
+          <tr><td>Lupa password</td><td>Hubungi admin BKK untuk reset/buat ulang akun</td></tr>
+          <tr><td>Akun tidak bisa login</td><td>Pastikan akun tidak nonaktif; hubungi admin</td></tr>
+          <tr><td>CV gagal diupload</td><td>Pastikan format PDF/DOC/DOCX dan ukuran maks. 1 MB</td></tr>
+          <tr><td>Lowongan tidak tampil di halaman publik</td><td>Lowongan masih pending — menunggu persetujuan admin</td></tr>
+          <tr><td>Sudah melamar tapi ingin ubah data</td><td>Hubungi perusahaan atau admin BKK</td></tr>
+          <tr><td>Tidak menerima email notifikasi</td><td>Periksa folder spam; pastikan email terdaftar benar</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> BKK SMK Pekerjaan Umum Negeri Bandung</p>
+    </div>
+  </footer>
+
+  <script src="js/core.js"></script>
+</body>
+</html>
