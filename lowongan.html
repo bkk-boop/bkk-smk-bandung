@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Lowongan — BKK SMK PU Negeri Bandung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="brand">BKK<span>Bandung</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="lowongan.html">Lowongan</a></li>
+        <li><a href="tentang.html">Tentang BKK</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+        <li><a href="login.html" class="btn btn-sm">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Daftar Lowongan Kerja</h2>
+        <p class="muted">Semua lowongan telah disetujui oleh admin BKK</p>
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Cari posisi, perusahaan, atau lokasi...">
+        <select id="filterJenis"><option value="">Semua Jenis Pekerjaan</option></select>
+      </div>
+      <div class="grid" id="lowonganList"><p class="muted">Memuat lowongan...</p></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> BKK SMK Pekerjaan Umum Negeri Bandung</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="detailModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div id="modalBody"></div>
+      <div id="modalMsg"></div>
+      <button class="btn" id="applyBtn">Lamar Sekarang</button>
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/lowongan.js"></script>
+</body>
+</html>

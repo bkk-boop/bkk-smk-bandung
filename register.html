@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrasi — BKK SMK PU Negeri Bandung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="brand">BKK<span>Bandung</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="lowongan.html">Lowongan</a></li>
+        <li><a href="tentang.html">Tentang BKK</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+        <li><a href="login.html" class="btn btn-sm">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <form id="registerForm" class="card form-card wide">
+        <h2>Registrasi Akun</h2>
+        <div class="role-switch">
+          <label><input type="radio" name="role" value="alumni" checked><span>Alumni</span></label>
+          <label><input type="radio" name="role" value="perusahaan"><span>Perusahaan</span></label>
+        </div>
+
+        <div id="fieldsAlumni">
+          <div class="form-grid">
+            <div class="form-group"><label>Nama Lengkap</label><input name="nama" required></div>
+            <div class="form-group"><label>NIK</label><input name="nik" required></div>
+            <div class="form-group"><label>Tahun Lulus</label><input name="lulusTahun" type="number" min="1990" max="2100" required></div>
+            <div class="form-group"><label>Jurusan</label><input name="jurusan" required></div>
+            <div class="form-group"><label>Email Aktif</label><input name="email" type="email" required></div>
+            <div class="form-group"><label>Password (min. 8 karakter)</label><input name="password" type="password" minlength="8" required></div>
+            <div class="form-group"><label>Nomor HP / WhatsApp</label><input name="noHp" required></div>
+          </div>
+          <div class="form-group"><label>Alamat</label><textarea name="alamat" required></textarea></div>
+          <div class="form-group">
+            <label>Upload CV (PDF/DOC, maks. 1 MB)</label>
+            <input type="file" id="cvFile" accept=".pdf,.doc,.docx" required>
+          </div>
+        </div>
+
+        <div id="fieldsPerusahaan" style="display:none;">
+          <div class="form-grid">
+            <div class="form-group"><label>Nama Perusahaan / Instansi</label><input name="namaPerusahaan"></div>
+            <div class="form-group"><label>Email Aktif</label><input name="emailPerusahaan" type="email"></div>
+            <div class="form-group"><label>Password (min. 8 karakter)</label><input name="passwordPerusahaan" type="password" minlength="8"></div>
+            <div class="form-group"><label>Nomor HP / Kontak Person</label><input name="noHpPerusahaan"></div>
+            <div class="form-group"><label>Bidang Industri</label><input name="bidangIndustri"></div>
+            <div class="form-group"><label>Website / Instagram</label><input name="website"></div>
+          </div>
+          <div class="form-group"><label>Alamat Perusahaan</label><textarea name="alamatPerusahaan"></textarea></div>
+        </div>
+
+        <button type="submit" class="btn btn-block">Daftar</button>
+        <div class="form-msg" id="registerMsg"></div>
+        <p class="form-alt muted">Sudah punya akun? <a href="login.html">Login di sini</a></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> BKK SMK Pekerjaan Umum Negeri Bandung</p>
+    </div>
+  </footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/auth-pages.js"></script>
+</body>
+</html>

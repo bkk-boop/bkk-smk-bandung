@@ -1,0 +1,200 @@
+async function renderStatistik(content) {
+  try {
+    const s = await api('getStats');
+    const c = s.cards;
+    content.innerHTML = `
+      <div class="stat-cards">
+        ${statCard('Alumni', c.alumni)}
+        ${statCard('Perusahaan', c.perusahaan)}
+        ${statCard('Lowongan Tayang', c.lowonganTayang)}
+        ${statCard('Pending Approval', c.lowonganPending)}
+        ${statCard('Total Lamaran', c.totalLamaran)}
+      </div>
+      <div class="grid-2">
+        <div class="chart-box"><h3>Lamaran per Status</h3><canvas id="chartStatus"></canvas></div>
+        <div class="chart-box"><h3>Lowongan per Jenis Pekerjaan</h3><canvas id="chartJenis"></canvas></div>
+      </div>`;
+
+    const colors = ['#1d4ed8', '#f59e0b', '#16a34a', '#dc2626', '#64748b', '#4338ca'];
+    new Chart(document.getElementById('chartStatus'), {
+      type: 'doughnut',
+      data: {
+        labels: Object.keys(s.lamaranPerStatus),
+        datasets: [{ data: Object.values(s.lamaranPerStatus), backgroundColor: colors }]
+      },
+      options: { plugins: { legend: { position: 'bottom' } } }
+    });
+    new Chart(document.getElementById('chartJenis'), {
+      type: 'bar',
+      data: {
+        labels: Object.keys(s.lowonganPerJenis),
+        datasets: [{ label: 'Lowongan', data: Object.values(s.lowonganPerJenis), backgroundColor: '#1d4ed8' }]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+      }
+    });
+  } catch (e) {
+    content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
+  }
+}
+
+function statCard(label, value) {
+  return `<div class="stat-card"><span class="stat-value">${value}</span><span class="stat-label">${label}</span></div>`;
+}
+
+async function renderApproval(content) {
+  try {
+    const data = (await api('getAllLowongan')).filter(l => l.status === 'pending');
+    if (!data.length) {
+      content.innerHTML = '<p class="muted">Tidak ada lowongan yang menunggu approval.</p>';
+      return;
+    }
+    content.innerHTML = `<div class="form-msg" id="adminMsg"></div><div class="table-wrap"><table>
+      <thead><tr><th>Posisi</th><th>Perusahaan</th><th>Jenis</th><th>Deadline</th><th>Aksi</th></tr></thead>
+      <tbody>${data.map(l => `<tr>
+        <td>${esc(l.posisi)}</td><td>${esc(l.perusahaan)}</td><td>${esc(l.jenisPekerjaan)}</td><td>${fmtDate(l.deadline)}</td>
+        <td>
+          <button class="btn btn-sm btn-success" data-setujui="${esc(l.id)}">Setujui</button>
+          <button class="btn btn-sm btn-danger" data-tolak="${esc(l.id)}">Tolak</button>
+        </td></tr>`).join('')}</tbody>
+    </table></div>`;
+    document.querySelectorAll('[data-setujui]').forEach(b => b.addEventListener('click', () => approval(b.dataset.setujui, 'disetujui', () => renderApproval(content))));
+    document.querySelectorAll('[data-tolak]').forEach(b => b.addEventListener('click', () => approval(b.dataset.tolak, 'ditolak', () => renderApproval(content))));
+  } catch (e) {
+    content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
+  }
+}
+
+async function approval(id, status, rerender) {
+  const msg = document.getElementById('adminMsg');
+  try {
+    await api('approvalLowongan', { id, status });
+    rerender();
+  } catch (e) {
+    notify(msg, e.message, 'danger');
+  }
+}
+
+async function renderAdminLowongan(content) {
+  try {
+    const data = await api('getAllLowongan');
+    content.innerHTML = `<div class="form-msg" id="adminMsg"></div>` + (data.length ? `
+      <div class="table-wrap"><table>
+        <thead><tr><th>Posisi</th><th>Perusahaan</th><th>Status</th><th>Deadline</th><th>Aksi</th></tr></thead>
+        <tbody>${data.map(l => `<tr>
+          <td>${esc(l.posisi)}</td><td>${esc(l.perusahaan)}</td><td>${badge(l.status)}</td><td>${fmtDate(l.deadline)}</td>
+          <td>
+            ${l.status === 'pending' ? `<button class="btn btn-sm btn-success" data-setujui="${esc(l.id)}">Setujui</button><button class="btn btn-sm btn-danger" data-tolak="${esc(l.id)}">Tolak</button>` : ''}
+            <button class="btn btn-sm btn-outline" data-edit="${esc(l.id)}">Edit</button>
+            <button class="btn btn-sm btn-danger" data-hapus="${esc(l.id)}">Hapus</button>
+          </td></tr>`).join('')}</tbody>
+      </table></div>` : '<p class="muted">Belum ada lowongan.</p>');
+
+    document.querySelectorAll('[data-setujui]').forEach(b => b.addEventListener('click', () => approval(b.dataset.setujui, 'disetujui', () => renderAdminLowongan(content))));
+    document.querySelectorAll('[data-tolak]').forEach(b => b.addEventListener('click', () => approval(b.dataset.tolak, 'ditolak', () => renderAdminLowongan(content))));
+    document.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => {
+      const l = data.find(x => x.id === btn.dataset.edit);
+      openEditModal(l, values => api('updateLowongan', { id: l.id, ...values }), () => renderAdminLowongan(content));
+    }));
+    document.querySelectorAll('[data-hapus]').forEach(btn => btn.addEventListener('click', async () => {
+      if (!confirm('Hapus lowongan ini beserta semua lamarannya?')) return;
+      try {
+        await api('hapusLowongan', { id: btn.dataset.hapus });
+        renderAdminLowongan(content);
+      } catch (e) { alert(e.message); }
+    }));
+  } catch (e) {
+    content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
+  }
+}
+
+async function renderAdminAlumni(content) {
+  try {
+    const data = await api('getAlumni');
+    content.innerHTML = `<div class="form-msg" id="adminMsg"></div>` + userTable(data, 'alumni');
+    bindUserActions(data, 'alumni', () => renderAdminAlumni(content));
+  } catch (e) {
+    content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
+  }
+}
+
+async function renderAdminPerusahaan(content) {
+  try {
+    const data = await api('getPerusahaan');
+    content.innerHTML = `<div class="form-msg" id="adminMsg"></div>` + userTable(data, 'perusahaan');
+    bindUserActions(data, 'perusahaan', () => renderAdminPerusahaan(content));
+  } catch (e) {
+    content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
+  }
+}
+
+function userTable(data, role) {
+  if (!data.length) return '<p class="muted">Belum ada data.</p>';
+  const isAlumni = role === 'alumni';
+  const head = isAlumni
+    ? '<tr><th>Nama</th><th>Email</th><th>Jurusan</th><th>Tahun Lulus</th><th>CV</th><th>Status</th><th>Aksi</th></tr>'
+    : '<tr><th>Perusahaan</th><th>Email</th><th>Bidang Industri</th><th>Website</th><th>Status</th><th>Aksi</th></tr>';
+  const rows = data.map(u => {
+    const actions = `<button class="btn btn-sm btn-outline" data-toggle="${esc(u.id)}">${u.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
+      <button class="btn btn-sm btn-danger" data-delete="${esc(u.id)}">Hapus</button>`;
+    const status = `<td>${u.aktif ? 'Aktif' : 'Nonaktif'}</td>`;
+    return isAlumni
+      ? `<tr><td>${esc(u.nama)}</td><td>${esc(u.email)}</td><td>${esc(u.jurusan)}</td><td>${esc(u.lulusTahun)}</td>
+         <td><a href="${esc(u.cvLink)}" target="_blank" rel="noopener">Lihat CV</a></td>${status}<td>${actions}</td></tr>`
+      : `<tr><td>${esc(u.namaPerusahaan)}</td><td>${esc(u.email)}</td><td>${esc(u.bidangIndustri)}</td>
+         <td>${u.website ? `<a href="${esc(u.website)}" target="_blank" rel="noopener">Link</a>` : '-'}</td>${status}<td>${actions}</td></tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function bindUserActions(data, role, rerender) {
+  document.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', async () => {
+    const u = data.find(x => x.id === btn.dataset.toggle);
+    try {
+      await api('nonaktifkanUser', { role, id: u.id, aktif: !u.aktif });
+      rerender();
+    } catch (e) { alert(e.message); }
+  }));
+  document.querySelectorAll('[data-delete]').forEach(btn => btn.addEventListener('click', async () => {
+    if (!confirm('Hapus data user ini? Data terkait (lowongan/lamaran) juga akan dihapus.')) return;
+    try {
+      await api('hapusUser', { role, id: btn.dataset.delete });
+      rerender();
+    } catch (e) { alert(e.message); }
+  }));
+}
+
+async function renderRekapLamaran(content) {
+  try {
+    const data = await api('getAllLamaran');
+    if (!data.length) {
+      content.innerHTML = '<p class="muted">Belum ada lamaran.</p>';
+      return;
+    }
+    content.innerHTML = `<div class="table-wrap"><table>
+      <thead><tr><th>Alumni</th><th>Lowongan</th><th>Status</th><th>Tanggal</th></tr></thead>
+      <tbody>${data.map(x => `<tr><td>${esc(x.alumni)}</td><td>${esc(x.lowongan)}</td><td>${badge(x.status)}</td><td>${fmtDate(x.created_at)}</td></tr>`).join('')}</tbody>
+    </table></div>`;
+  } catch (e) {
+    content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
+  }
+}
+
+async function renderKontak(content) {
+  try {
+    const data = await api('getKontak');
+    if (!data.length) {
+      content.innerHTML = '<p class="muted">Belum ada pesan kontak.</p>';
+      return;
+    }
+    content.innerHTML = `<div class="grid">${data.map(k => `<div class="card"><div class="card-body">
+      <h3>${esc(k.nama)}</h3>
+      <p class="muted">${esc(k.email)} &bull; ${fmtDate(k.created_at)}</p>
+      <p>${esc(k.pesan)}</p>
+    </div></div>`).join('')}</div>`;
+  } catch (e) {
+    content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
+  }
+}
