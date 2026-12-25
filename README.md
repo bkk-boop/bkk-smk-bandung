@@ -4,6 +4,8 @@ Website **Bursa Kerja Khusus (BKK)** SMK Pekerjaan Umum Negeri Bandung — platf
 
 Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy sebagai situs statis di **Netlify**, dengan **Google Sheets + Google Apps Script** sebagai database dan API backend.
 
+📖 **Panduan pengguna (alumni, perusahaan, admin):** lihat [PANDUAN-PENGGUNA.md](PANDUAN-PENGGUNA.md).
+
 ## Fitur
 
 ### Halaman Publik
