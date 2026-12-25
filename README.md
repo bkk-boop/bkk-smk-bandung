@@ -45,10 +45,13 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 ├── login.html                  # Login semua role
 ├── register.html               # Registrasi alumni & perusahaan
 ├── dashboard.html              # Dashboard (role-based: alumni/perusahaan/admin)
+├── assets/
+│   └── logo.png                # Logo BKK SMK PU
 ├── css/
 │   └── style.css
 └── js/
     ├── core.js                 # Konfigurasi API_URL, session, helper bersama
+    ├── chart3d.js              # Chart kolom 3D (CSS isometrik, tanpa library)
     ├── home.js                 # Logika beranda
     ├── lowongan.js             # List, filter, detail, apply
     ├── kontak.js               # Form kontak

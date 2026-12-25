@@ -13,6 +13,10 @@ async function renderStatistik(content) {
       <div class="grid-2">
         <div class="chart-box"><h3>Lamaran per Status</h3><canvas id="chartStatus"></canvas></div>
         <div class="chart-box"><h3>Lowongan per Jenis Pekerjaan</h3><canvas id="chartJenis"></canvas></div>
+      </div>
+      <div class="grid-2">
+        <div class="chart-box"><h3>Alumni per Jurusan</h3><div id="chartJurusan3d"></div></div>
+        <div class="chart-box"><h3>Alumni per Tahun Lulus</h3><div id="chartTahun3d"></div></div>
       </div>`;
 
     const colors = ['#1d4ed8', '#f59e0b', '#16a34a', '#dc2626', '#64748b', '#4338ca'];
@@ -35,6 +39,18 @@ async function renderStatistik(content) {
         scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
       }
     });
+
+    const alumni = await api('getAlumni');
+    const perJurusan = {}, perTahun = {};
+    alumni.forEach(a => {
+      const j = a.jurusan || '-';
+      perJurusan[j] = (perJurusan[j] || 0) + 1;
+      const t = String(a.lulusTahun || '-');
+      perTahun[t] = (perTahun[t] || 0) + 1;
+    });
+    renderChart3D(document.getElementById('chartJurusan3d'), Object.keys(perJurusan), Object.values(perJurusan), 'blue');
+    const tahunLabels = Object.keys(perTahun).sort();
+    renderChart3D(document.getElementById('chartTahun3d'), tahunLabels, tahunLabels.map(t => perTahun[t]), 'orange');
   } catch (e) {
     content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
   }
