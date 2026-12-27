@@ -22,7 +22,8 @@ const ROLES = {
     { id: 'lamaran', label: 'Rekap Lamaran', render: renderRekapLamaran },
     { id: 'kontak', label: 'Pesan Kontak', render: renderKontak },
     { id: 'kirimPesan', label: 'Kirim Pesan', render: renderKirimPesan },
-    { id: 'riwayatPesan', label: 'Riwayat Pesan', render: renderRiwayatPesan }
+    { id: 'riwayatPesan', label: 'Riwayat Pesan', render: renderRiwayatPesan },
+    { id: 'export', label: 'Export Data', render: renderExportData }
   ]
 };
 

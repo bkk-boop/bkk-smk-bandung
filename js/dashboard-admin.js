@@ -206,14 +206,14 @@ function userTable(data, role) {
   if (!data.length) return '<p class="muted">Belum ada data.</p>';
   const isAlumni = role === 'alumni';
   const head = isAlumni
-    ? '<tr><th>Nama</th><th>Email</th><th>Jurusan</th><th>Tahun Lulus</th><th>CV</th><th>Status</th><th>Aksi</th></tr>'
+    ? '<tr><th>Nama</th><th>NIK</th><th>Email</th><th>Jurusan</th><th>Tahun Lulus</th><th>CV</th><th>Status</th><th>Aksi</th></tr>'
     : '<tr><th>Perusahaan</th><th>Email</th><th>Bidang Industri</th><th>Website</th><th>Status</th><th>Aksi</th></tr>';
   const rows = data.map(u => {
     const actions = `<button class="btn btn-sm btn-outline" data-toggle="${esc(u.id)}">${u.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button>
       <button class="btn btn-sm btn-danger" data-delete="${esc(u.id)}">Hapus</button>`;
     const status = `<td>${u.aktif ? 'Aktif' : 'Nonaktif'}</td>`;
     return isAlumni
-      ? `<tr><td>${esc(u.nama)}</td><td>${esc(u.email)}</td><td>${esc(u.jurusan)}</td><td>${esc(u.lulusTahun)}</td>
+      ? `<tr><td>${esc(u.nama)}</td><td>${esc(maskNik(u.nik))}</td><td>${esc(u.email)}</td><td>${esc(u.jurusan)}</td><td>${esc(u.lulusTahun)}</td>
          <td><a href="${esc(u.cvLink)}" target="_blank" rel="noopener">Lihat CV</a></td>${status}<td>${actions}</td></tr>`
       : `<tr><td>${esc(u.namaPerusahaan)}</td><td>${esc(u.email)}</td><td>${esc(u.bidangIndustri)}</td>
          <td>${u.website ? `<a href="${esc(u.website)}" target="_blank" rel="noopener">Link</a>` : '-'}</td>${status}<td>${actions}</td></tr>`;
@@ -335,5 +335,69 @@ async function renderRiwayatPesan(content) {
     </table></div>`;
   } catch (e) {
     content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
+  }
+}
+
+function toCSV(rows, headers) {
+  const escCSV = v => {
+    const s = String(v ?? '');
+    return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const lines = [headers.join(';')];
+  rows.forEach(r => lines.push(headers.map(h => escCSV(r[h])).join(';')));
+  return '\uFEFF' + lines.join('\r\n');
+}
+
+function downloadCSV(filename, csv) {
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+async function renderExportData(content) {
+  content.innerHTML = `<div class="card form-card wide">
+    <h2>Export Data (CSV)</h2>
+    <p class="muted" style="margin-bottom:16px;">Unduh data dalam format CSV yang bisa dibuka di Excel. Untuk privasi, <strong>NIK alumni di-masking</strong> dalam export.</p>
+    <div class="form-group"><button class="btn" id="exportAlumni" type="button">Export Data Alumni</button></div>
+    <div class="form-group"><button class="btn" id="exportLowongan" type="button">Export Data Lowongan</button></div>
+    <div class="form-group"><button class="btn" id="exportLamaran" type="button">Export Data Lamaran</button></div>
+    <div class="form-msg" id="exportMsg"></div>
+  </div>`;
+  document.getElementById('exportAlumni').addEventListener('click', () => doExport('alumni'));
+  document.getElementById('exportLowongan').addEventListener('click', () => doExport('lowongan'));
+  document.getElementById('exportLamaran').addEventListener('click', () => doExport('lamaran'));
+}
+
+async function doExport(type) {
+  const msg = document.getElementById('exportMsg');
+  const date = new Date().toISOString().slice(0, 10);
+  try {
+    let rows, headers, filename;
+    if (type === 'alumni') {
+      const data = await api('getAlumni');
+      headers = ['ID', 'Nama', 'NIK', 'Tahun Lulus', 'Email', 'No HP', 'Alamat', 'Jurusan', 'Status'];
+      rows = data.map(a => ({ ID: a.id, Nama: a.nama, NIK: maskNik(a.nik), 'Tahun Lulus': a.lulusTahun, Email: a.email, 'No HP': a.noHp, Alamat: a.alamat, Jurusan: a.jurusan, Status: a.aktif ? 'Aktif' : 'Nonaktif' }));
+      filename = `alumni_${date}.csv`;
+    } else if (type === 'lowongan') {
+      const data = await api('getAllLowongan');
+      headers = ['ID', 'Perusahaan', 'Posisi', 'Jenis', 'Lokasi', 'Formasi', 'Gaji', 'Deadline', 'Status'];
+      rows = data.map(l => ({ ID: l.id, Perusahaan: l.perusahaan, Posisi: l.posisi, Jenis: l.jenisPekerjaan, Lokasi: l.lokasi, Formasi: l.jumlahFormasi, Gaji: l.gaji, Deadline: l.deadline, Status: l.status }));
+      filename = `lowongan_${date}.csv`;
+    } else {
+      const data = await api('getAllLamaran');
+      headers = ['ID', 'Alumni', 'Lowongan', 'Status', 'Tanggal'];
+      rows = data.map(x => ({ ID: x.id, Alumni: x.alumni, Lowongan: x.lowongan, Status: x.status, Tanggal: x.created_at }));
+      filename = `lamaran_${date}.csv`;
+    }
+    downloadCSV(filename, toCSV(rows, headers));
+    notify(msg, `File ${filename} berhasil diunduh.`, 'success');
+  } catch (e) {
+    notify(msg, e.message, 'danger');
   }
 }

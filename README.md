@@ -38,7 +38,9 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 - Melihat pesan kontak
 - Kirim Pesan: admin dapat mengirim pesan via email ke alumni atau perusahaan
 - Riwayat Pesan: admin dapat melihat seluruh pesan yang pernah dikirim ke alumni/perusahaan
+- Export Data: unduh data alumni, lowongan, dan lamaran sebagai CSV (Excel) — NIK di-masking
 - Pesan Saya (alumni & perusahaan): pesan dari admin muncul di dashboard + indikator jumlah pesan baru di bagian atas dashboard
+- Privasi: NIK alumni di-masking di tampilan tabel dan saat export data
 - Akun admin dibuat manual di Google Sheet
 
 ### Akun & Keamanan
