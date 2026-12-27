@@ -30,6 +30,7 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 
 ### Admin
 - Dashboard statistik: card jumlah alumni/perusahaan/lowongan/lamaran + chart (donut & bar)
+- Data Alumni: filter pencarian berdasarkan nama, jurusan, dan tahun lulus + sorting ascending/descending
 - Approval lowongan (setujui/tolak)
 - Kelola semua lowongan (edit/hapus)
 - Kelola data alumni & perusahaan (nonaktifkan/hapus)
