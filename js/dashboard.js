@@ -46,21 +46,22 @@ document.addEventListener('DOMContentLoaded', () => {
     item.render(content);
   }
 
-  items.forEach((item, i) => {
+  const initialId = location.hash.slice(1);
+  const initial = items.find(i => i.id === initialId) || items[0];
+  items.forEach(item => {
     const a = document.createElement('a');
     a.href = '#';
-    a.className = 'side-link' + (i === 0 ? ' active' : '');
+    a.className = 'side-link' + (item.id === initial.id ? ' active' : '');
     a.textContent = item.label;
     a.addEventListener('click', e => {
       e.preventDefault();
-      nav.querySelectorAll('.side-link').forEach(x => x.classList.remove('active'));
-      a.classList.add('active');
-      showSection(item);
+      location.hash = item.id;
+      location.reload();
     });
     nav.appendChild(a);
     item.el = a;
   });
-  showSection(items[0]);
+  showSection(initial);
 
   document.getElementById('logoutBtn').addEventListener('click', async () => {
     try { await api('logout'); } catch (e) { /* sesi sudah tidak valid */ }
