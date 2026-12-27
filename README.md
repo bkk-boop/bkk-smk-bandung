@@ -36,6 +36,7 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 - Kelola data alumni & perusahaan (nonaktifkan/hapus)
 - Rekap semua lamaran
 - Melihat pesan kontak
+- Kirim Pesan: admin dapat mengirim pesan via email ke alumni atau perusahaan
 - Akun admin dibuat manual di Google Sheet
 
 ### Akun & Keamanan

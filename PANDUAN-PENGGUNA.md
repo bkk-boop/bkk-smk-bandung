@@ -164,6 +164,12 @@ Akun admin tidak bisa dibuat lewat halaman publik. Admin BKK menambahkan baris b
 
 ---
 
+### C9. Kirim Pesan ke Alumni / Perusahaan
+1. Di dashboard admin, buka **Kirim Pesan**.
+2. Pilih role (**Alumni** atau **Perusahaan**) dan user yang dituju dari dropdown.
+3. Isi **Subjek** dan **Pesan**, lalu klik **Kirim Pesan**.
+4. Pesan dikirim ke **email** user tersebut dan tercatat di Sheet (tab `pesan_admin`).
+
 ## D. FAQ & Troubleshooting
 
 | Masalah | Solusi |
