@@ -55,7 +55,10 @@ async function renderStatistik(content) {
     });
     renderChart3D(document.getElementById('chartJurusan3d'), jurusanLabels, jurusanLabels.map(j => perJurusan[j]), JURUSAN_PALETTE);
     const tahunLabels = Object.keys(perTahun).sort();
-    renderChart3D(document.getElementById('chartTahun3d'), tahunLabels, tahunLabels.map(t => perTahun[t]), 'violet');
+    const TAHUN_COLORS = ['violet', 'blue', 'green', 'yellow', 'red', 'orange', 'white'];
+    const tahunPalette = {};
+    tahunLabels.forEach((t, i) => { tahunPalette[t] = TAHUN_COLORS[i % TAHUN_COLORS.length]; });
+    renderChart3D(document.getElementById('chartTahun3d'), tahunLabels, tahunLabels.map(t => perTahun[t]), tahunPalette);
   } catch (e) {
     content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
   }
