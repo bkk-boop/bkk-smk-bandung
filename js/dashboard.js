@@ -118,6 +118,7 @@ function lowonganFormHtml(l = {}) {
       ${inputGroup('Lokasi Penempatan', 'lokasi', l.lokasi)}
       ${inputGroup('Jumlah Formasi', 'jumlahFormasi', l.jumlahFormasi, 'number')}
       <div class="form-group"><label>Jenis Pekerjaan</label><select name="jenisPekerjaan">${options}</select></div>
+      <div class="form-group"><label>Jurusan yang Dibutuhkan</label><select name="jurusanDibutuhkan"><option value="">Semua Jurusan</option>${JURUSAN_LIST.map(j => `<option value="${j}" ${l.jurusanDibutuhkan === j ? 'selected' : ''}>${j}</option>`).join('')}</select></div>
       ${inputGroup('Kisaran Gaji', 'gaji', l.gaji)}
       ${inputGroup('Deadline', 'deadline', dateInputValue(l.deadline), 'date')}
     </div>
@@ -137,6 +138,7 @@ function readLowonganForm(form) {
     jumlahFormasi: form.jumlahFormasi.value,
     lokasi: form.lokasi.value,
     jenisPekerjaan: form.jenisPekerjaan.value,
+    jurusanDibutuhkan: form.jurusanDibutuhkan.value,
     gaji: form.gaji.value,
     deadline: form.deadline.value,
     persyaratanDokumen: form.persyaratanDokumen.value

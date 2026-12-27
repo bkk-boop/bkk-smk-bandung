@@ -40,6 +40,7 @@ Website memiliki 3 peran pengguna: **Alumni**, **Perusahaan**, dan **Admin**. Pa
 - Lowongan bisa dilihat **tanpa login** di halaman **Lowongan** (halaman publik).
 - Gunakan kotak **pencarian** (posisi, perusahaan, atau lokasi) dan **filter jenis pekerjaan**.
 - Klik **Lihat Detail** untuk melihat deskripsi, kualifikasi, formasi, lokasi, gaji, deadline, dan dokumen yang dibutuhkan.
+- Di dashboard alumni, lowongan akan **direkomendasikan sesuai jurusanmu** (ditandai *Cocok dengan jurusanmu*).
 
 ### A5. Melamar Lowongan
 1. Login sebagai alumni, lalu di dashboard buka **Lowongan Kerja** (atau halaman publik Lowongan → detail → **Lamar Sekarang**).
@@ -97,6 +98,7 @@ Di dashboard, buka **Profil Perusahaan** untuk mengubah nama perusahaan, no. HP/
    - Jumlah formasi
    - Lokasi penempatan
    - Jenis pekerjaan (full-time, kontrak, magang, paruh-waktu, lain-lain)
+   - Jurusan yang dibutuhkan (Semua Jurusan atau salah satu: DPIB, GEO, TITL, TPM, TKR, TKJ)
    - Kisaran gaji
    - Deadline pelamaran
    - Persyaratan dokumen

@@ -18,11 +18,12 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 - Registrasi & login (nama, NIK, tahun lulus, email, password min. 8 karakter, no. HP/WA, alamat, jurusan via dropdown DPIB/GEO/TITL/TPM/TKR/TKJ, upload CV maks. 1 MB)
 - Edit profil & upload ulang CV
 - Melihat lowongan dan **melamar langsung lewat website** (data + CV otomatis terkirim)
+- Rekomendasi lowongan yang cocok dengan jurusan alumni di dashboard
 - Memantau status lamaran (dikirim → dilihat → diproses → diterima/ditolak)
 
 ### Perusahaan
 - Registrasi & login (nama perusahaan, email, password, kontak person, alamat, bidang industri, website/Instagram)
-- Posting lowongan (posisi, deskripsi, kualifikasi, formasi, lokasi, jenis pekerjaan, gaji, deadline, dokumen)
+- Posting lowongan (posisi, deskripsi, kualifikasi, formasi, lokasi, jenis pekerjaan, **jurusan yang dibutuhkan**, gaji, deadline, dokumen)
 - Lowongan tayang setelah **disetujui admin** (pending → disetujui/ditolak)
 - Kelola lowongan sendiri (edit, tutup, hapus)
 - Melihat pelamar: filter (nama, jurusan, status lamaran) & sorting (nama, tanggal) + mengupdate status lamaran
