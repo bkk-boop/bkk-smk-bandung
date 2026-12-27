@@ -18,7 +18,8 @@ const ROLES = {
     { id: 'alumni', label: 'Data Alumni', render: renderAdminAlumni },
     { id: 'perusahaan', label: 'Data Perusahaan', render: renderAdminPerusahaan },
     { id: 'lamaran', label: 'Rekap Lamaran', render: renderRekapLamaran },
-    { id: 'kontak', label: 'Pesan Kontak', render: renderKontak }
+    { id: 'kontak', label: 'Pesan Kontak', render: renderKontak },
+    { id: 'kirimPesan', label: 'Kirim Pesan', render: renderKirimPesan }
   ]
 };
 

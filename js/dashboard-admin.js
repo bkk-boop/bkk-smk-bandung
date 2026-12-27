@@ -270,3 +270,48 @@ async function renderKontak(content) {
     content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
   }
 }
+
+async function renderKirimPesan(content) {
+  content.innerHTML = '<p class="muted">Memuat data user...</p>';
+  try {
+    const alumni = await api('getAlumni');
+    const perusahaan = await api('getPerusahaan');
+    content.innerHTML = `<form id="kirimPesanForm" class="card form-card wide">
+      <h2>Kirim Pesan ke Alumni / Perusahaan</h2>
+      <p class="muted" style="margin-bottom:16px;">Pesan akan dikirim ke <strong>email</strong> user yang dipilih.</p>
+      <div class="form-grid">
+        <div class="form-group"><label>Kepada</label><select name="role" id="kirimRole"><option value="alumni">Alumni</option><option value="perusahaan">Perusahaan</option></select></div>
+        <div class="form-group"><label>Pilih User</label><select name="userId" id="kirimUser" required></select></div>
+      </div>
+      <div class="form-group"><label>Subjek</label><input name="subjek" required></div>
+      <div class="form-group"><label>Pesan</label><textarea name="pesan" required></textarea></div>
+      <button class="btn" type="submit">Kirim Pesan</button>
+      <div class="form-msg" id="kirimMsg"></div>
+    </form>`;
+    const roleSelect = document.getElementById('kirimRole');
+    const userSelect = document.getElementById('kirimUser');
+    function fillUsers() {
+      const list = roleSelect.value === 'alumni' ? alumni : perusahaan;
+      userSelect.innerHTML = list.length
+        ? list.map(u => `<option value="${esc(u.id)}">${esc(roleSelect.value === 'alumni' ? u.nama : u.namaPerusahaan)} — ${esc(u.email)}</option>`).join('')
+        : '<option value="" disabled>Tidak ada user</option>';
+    }
+    roleSelect.addEventListener('change', fillUsers);
+    fillUsers();
+    document.getElementById('kirimPesanForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target;
+      const msg = document.getElementById('kirimMsg');
+      try {
+        const res = await api('kirimPesan', { role: f.role.value, userId: f.userId.value, subjek: f.subjek.value, pesan: f.pesan.value });
+        notify(msg, `Pesan berhasil dikirim ke ${res.email}.`, 'success');
+        f.subjek.value = '';
+        f.pesan.value = '';
+      } catch (err) {
+        notify(msg, err.message, 'danger');
+      }
+    });
+  } catch (e) {
+    content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
+  }
+}
