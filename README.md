@@ -25,7 +25,7 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 - Posting lowongan (posisi, deskripsi, kualifikasi, formasi, lokasi, jenis pekerjaan, gaji, deadline, dokumen)
 - Lowongan tayang setelah **disetujui admin** (pending → disetujui/ditolak)
 - Kelola lowongan sendiri (edit, tutup, hapus)
-- Melihat pelamar dan mengupdate status lamaran
+- Melihat pelamar: filter (nama, jurusan, status lamaran) & sorting (nama, tanggal) + mengupdate status lamaran
 - Notifikasi email otomatis
 
 ### Admin
