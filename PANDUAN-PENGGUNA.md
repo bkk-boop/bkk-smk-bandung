@@ -17,7 +17,7 @@ Website memiliki 3 peran pengguna: **Alumni**, **Perusahaan**, dan **Admin**. Pa
    - Nama lengkap
    - NIK
    - Tahun lulus
-   - Jurusan
+   - Jurusan (pilih dari dropdown: DPIB, GEO, TITL, TPM, TKR, TKJ)
    - Email aktif
    - Password (minimal 8 karakter)
    - Nomor HP / WhatsApp

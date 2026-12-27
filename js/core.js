@@ -1,5 +1,7 @@
 const API_URL = 'https://script.google.com/macros/s/AKfycbzBF84reMmEkSCiFdredDrNfT44PgFUh_0zRTXh0_GJ-F7rhbfgpK4Ap2_X8LVZTel18Q/exec';
 
+const JURUSAN_LIST = ['DPIB', 'GEO', 'TITL', 'TPM', 'TKR', 'TKJ'];
+
 const Session = {
   get() {
     try { return JSON.parse(localStorage.getItem('bkk_session')); } catch (e) { return null; }

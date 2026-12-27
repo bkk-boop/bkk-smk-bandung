@@ -15,7 +15,7 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 - Form Kontak (pesan disimpan ke Google Sheet dan bisa dilihat admin)
 
 ### Alumni
-- Registrasi & login (nama, NIK, tahun lulus, email, password min. 8 karakter, no. HP/WA, alamat, jurusan, upload CV maks. 1 MB)
+- Registrasi & login (nama, NIK, tahun lulus, email, password min. 8 karakter, no. HP/WA, alamat, jurusan via dropdown DPIB/GEO/TITL/TPM/TKR/TKJ, upload CV maks. 1 MB)
 - Edit profil & upload ulang CV
 - Melihat lowongan dan **melamar langsung lewat website** (data + CV otomatis terkirim)
 - Memantau status lamaran (dikirim → dilihat → diproses → diterima/ditolak)
@@ -39,6 +39,7 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 
 ### Akun & Keamanan
 - Fitur **Lupa Password** self-service: user memasukkan email → sistem kirim **link reset via email** (berlaku 1 jam, single-use) → user buat password baru
+- Proteksi halaman Login/Register: user yang **sudah login** otomatis diarahkan ke dashboard; email duplikat saat register menampilkan pesan + tautan login
 
 ## Struktur Proyek
 

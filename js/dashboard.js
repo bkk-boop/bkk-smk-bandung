@@ -76,6 +76,12 @@ function inputGroup(label, name, value = '', type = 'text') {
   return `<div class="form-group"><label>${label}</label><input type="${type}" name="${name}" value="${esc(value)}" required></div>`;
 }
 
+function jurusanOptions(current) {
+  const list = JURUSAN_LIST.slice();
+  if (current && !list.includes(current)) list.push(current);
+  return '<option value="" disabled>Pilih jurusan</option>' + list.map(j => `<option value="${j}" ${current === j ? 'selected' : ''}>${j}</option>`).join('');
+}
+
 function lowonganFormHtml(l = {}) {
   const options = JENIS_PEKERJAAN.map(j => `<option value="${j}" ${l.jenisPekerjaan === j ? 'selected' : ''}>${j}</option>`).join('');
   return `<form id="lowonganForm" class="card form-card wide">
@@ -147,7 +153,7 @@ function renderAlumniProfil(content, p) {
       <div class="form-group"><label>NIK</label><input value="${esc(p.nik)}" readonly></div>
       ${inputGroup('Tahun Lulus', 'lulusTahun', p.lulusTahun)}
       ${inputGroup('Nomor HP / WhatsApp', 'noHp', p.noHp)}
-      ${inputGroup('Jurusan', 'jurusan', p.jurusan)}
+      <div class="form-group"><label>Jurusan</label><select name="jurusan" required>${jurusanOptions(p.jurusan)}</select></div>
     </div>
     <div class="form-group"><label>Alamat</label><textarea name="alamat">${esc(p.alamat)}</textarea></div>
     <div class="form-group"><label>CV saat ini: <a href="${esc(p.cvLink)}" target="_blank" rel="noopener">Lihat CV</a> — upload ulang (maks 1 MB) jika ingin mengganti</label><input type="file" name="cv" accept=".pdf,.doc,.docx"></div>
