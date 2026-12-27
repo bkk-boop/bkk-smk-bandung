@@ -43,14 +43,19 @@ async function renderStatistik(content) {
     const alumni = await api('getAlumni');
     const perJurusan = {}, perTahun = {};
     alumni.forEach(a => {
-      const j = a.jurusan || '-';
+      const j = String(a.jurusan || '').trim().toUpperCase() || '-';
       perJurusan[j] = (perJurusan[j] || 0) + 1;
       const t = String(a.lulusTahun || '-');
       perTahun[t] = (perTahun[t] || 0) + 1;
     });
-    renderChart3D(document.getElementById('chartJurusan3d'), Object.keys(perJurusan), Object.values(perJurusan), 'blue');
+    const JURUSAN_PALETTE = { DPIB: 'yellow', GEO: 'red', TITL: 'white', TPM: 'orange', TKR: 'blue', TKJ: 'green' };
+    const jurusanLabels = Object.keys(perJurusan).sort((a, b) => {
+      const ia = JURUSAN_LIST.indexOf(a), ib = JURUSAN_LIST.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+    renderChart3D(document.getElementById('chartJurusan3d'), jurusanLabels, jurusanLabels.map(j => perJurusan[j]), JURUSAN_PALETTE);
     const tahunLabels = Object.keys(perTahun).sort();
-    renderChart3D(document.getElementById('chartTahun3d'), tahunLabels, tahunLabels.map(t => perTahun[t]), 'orange');
+    renderChart3D(document.getElementById('chartTahun3d'), tahunLabels, tahunLabels.map(t => perTahun[t]), 'violet');
   } catch (e) {
     content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
   }

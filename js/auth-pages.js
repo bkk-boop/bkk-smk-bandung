@@ -1,3 +1,8 @@
+const existingSession = Session.get();
+if (existingSession && (document.getElementById('loginForm') || document.getElementById('registerForm'))) {
+  location.href = 'dashboard.html';
+}
+
 const loginForm = document.getElementById('loginForm');
 if (loginForm) {
   loginForm.addEventListener('submit', async e => {
@@ -70,7 +75,12 @@ if (registerForm) {
       notify(msg, 'Registrasi berhasil! Mengalihkan ke halaman login...', 'success');
       setTimeout(() => { location.href = 'login.html'; }, 1500);
     } catch (err) {
-      notify(msg, err.message, 'danger');
+      if (String(err.message).includes('sudah terdaftar')) {
+        msg.className = 'alert alert-danger';
+        msg.innerHTML = `${esc(err.message)}. <a href="login.html">Login di sini</a>`;
+      } else {
+        notify(msg, err.message, 'danger');
+      }
     }
   });
 }
