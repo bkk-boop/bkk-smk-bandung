@@ -61,6 +61,9 @@ Di dashboard, buka **Lamaran Saya** untuk melihat semua lamaran beserta statusny
 
 Perubahan status juga dikirim ke **email kamu**.
 
+### A7. Pesan Saya & Notifikasi
+Pesan dari admin akan muncul di dashboard alumni pada menu **Pesan Saya**. Jika ada pesan baru, akan tampil indikator **“Pesan Baru (N)”** di bagian atas dashboard. Buka menu **Pesan Saya** untuk membaca pesan; status akan otomatis ditandai sudah dibaca.
+
 ---
 
 ## B. Panduan Perusahaan
@@ -119,6 +122,9 @@ Aksi yang tersedia:
 1. Di dashboard, buka **Pelamar**.
 2. Tabel berisi nama alumni, jurusan, lowongan yang dilamar, email, no. HP, dan **link CV** alumni.
 3. Ubah status lamaran lewat dropdown pada kolom **Status Lamaran** (dikirim, dilihat, diproses, diterima, ditolak). Perubahan langsung tersimpan dan **alumni mendapat notifikasi email**.
+
+### B7. Pesan Saya & Notifikasi
+Sama seperti alumni: pesan dari admin muncul di menu **Pesan Saya** dashboard perusahaan, dengan indikator **“Pesan Baru (N)”** di bagian atas dashboard.
 
 ---
 
