@@ -4,11 +4,13 @@ const ROLES = {
   alumni: [
     { id: 'lowongan', label: 'Lowongan Kerja', render: renderAlumniLowongan },
     { id: 'lamaran', label: 'Lamaran Saya', render: renderAlumniLamaran },
+    { id: 'pesanSaya', label: 'Pesan Saya', render: renderPesanSaya },
     { id: 'profil', label: 'Profil Saya', render: renderProfil }
   ],
   perusahaan: [
     { id: 'lowongan', label: 'Lowongan Saya', render: renderPerusahaanLowongan },
     { id: 'pelamar', label: 'Pelamar', render: renderPelamar },
+    { id: 'pesanSaya', label: 'Pesan Saya', render: renderPesanSaya },
     { id: 'profil', label: 'Profil Perusahaan', render: renderProfil }
   ],
   admin: [
@@ -56,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
       showSection(item);
     });
     nav.appendChild(a);
+    item.el = a;
   });
   showSection(items[0]);
 
@@ -68,6 +71,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const editModal = document.getElementById('editModal');
   document.getElementById('editModalClose').addEventListener('click', () => editModal.classList.remove('open'));
   editModal.addEventListener('click', e => { if (e.target === editModal) editModal.classList.remove('open'); });
+
+  if (session.role === 'alumni' || session.role === 'perusahaan') {
+    const notif = document.getElementById('notifPesan');
+    const refreshNotif = () => {
+      api('getJumlahPesanBaru').then(res => {
+        if (res.unread > 0) {
+          notif.style.display = '';
+          notif.textContent = `📨 Pesan Baru (${res.unread})`;
+        } else {
+          notif.style.display = 'none';
+        }
+      }).catch(() => {});
+    };
+    notif.addEventListener('click', () => {
+      const item = items.find(i => i.id === 'pesanSaya');
+      if (item && item.el) item.el.click();
+    });
+    window.refreshNotifPesan = refreshNotif;
+    refreshNotif();
+  }
 });
 
 // ===== Form lowongan bersama (perusahaan & admin) =====

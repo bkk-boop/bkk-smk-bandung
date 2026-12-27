@@ -38,6 +38,7 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 - Melihat pesan kontak
 - Kirim Pesan: admin dapat mengirim pesan via email ke alumni atau perusahaan
 - Riwayat Pesan: admin dapat melihat seluruh pesan yang pernah dikirim ke alumni/perusahaan
+- Pesan Saya (alumni & perusahaan): pesan dari admin muncul di dashboard + indikator jumlah pesan baru di bagian atas dashboard
 - Akun admin dibuat manual di Google Sheet
 
 ### Akun & Keamanan
