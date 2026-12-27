@@ -27,6 +27,12 @@ function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+function maskNik(nik) {
+  const s = String(nik || '');
+  if (s.length < 8) return s;
+  return s.substring(0, 6) + '******' + s.substring(s.length - 4);
+}
+
 function fmtDate(value) {
   if (!value) return '-';
   const d = new Date(value);

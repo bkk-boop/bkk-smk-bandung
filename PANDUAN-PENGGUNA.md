@@ -179,6 +179,10 @@ Akun admin tidak bisa dibuat lewat halaman publik. Admin BKK menambahkan baris b
 ### C10. Riwayat Pesan
 Di dashboard admin, buka **Riwayat Pesan** untuk melihat seluruh pesan yang pernah dikirim ke alumni dan perusahaan: tanggal, nama user, email, subjek, dan isi pesan (terbaru di atas).
 
+### C11. Export Data & Privasi NIK
+- Menu **Export Data** di dashboard admin untuk mengunduh data alumni, lowongan, dan lamaran dalam format **CSV** (bisa dibuka di Excel).
+- Untuk melindungi data pribadi, **NIK alumni di-masking** di tampilan tabel dan saat export (hanya sebagian digit yang tampil, contoh: `623456******1234`).
+
 ## D. FAQ & Troubleshooting
 
 | Masalah | Solusi |
