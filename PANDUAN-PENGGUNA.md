@@ -170,6 +170,9 @@ Akun admin tidak bisa dibuat lewat halaman publik. Admin BKK menambahkan baris b
 3. Isi **Subjek** dan **Pesan**, lalu klik **Kirim Pesan**.
 4. Pesan dikirim ke **email** user tersebut dan tercatat di Sheet (tab `pesan_admin`).
 
+### C10. Riwayat Pesan
+Di dashboard admin, buka **Riwayat Pesan** untuk melihat seluruh pesan yang pernah dikirim ke alumni dan perusahaan: tanggal, nama user, email, subjek, dan isi pesan (terbaru di atas).
+
 ## D. FAQ & Troubleshooting
 
 | Masalah | Solusi |
