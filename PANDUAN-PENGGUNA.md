@@ -65,6 +65,9 @@ Perubahan status juga dikirim ke **email kamu**.
 ### A7. Pesan Saya & Notifikasi
 Pesan dari admin akan muncul di dashboard alumni pada menu **Pesan Saya**. Jika ada pesan baru, akan tampil indikator **“Pesan Baru (N)”** di bagian atas dashboard. Buka menu **Pesan Saya** untuk membaca pesan; status akan otomatis ditandai sudah dibaca.
 
+### A8. Notifikasi Update Lamaran
+Selain email, perubahan **status lamaran** juga muncul di dashboard alumni pada menu **Notifikasi**, dengan indikator **“🔔 Update (N)”** di bagian atas dashboard.
+
 ---
 
 ## B. Panduan Perusahaan
@@ -128,6 +131,10 @@ Aksi yang tersedia:
 ### B7. Pesan Saya & Notifikasi
 Sama seperti alumni: pesan dari admin muncul di menu **Pesan Saya** dashboard perusahaan, dengan indikator **“Pesan Baru (N)”** di bagian atas dashboard.
 
+### B8. Notifikasi & Preview CV
+- Notifikasi **approval lowongan** dan **pelamar baru** muncul di menu **Notifikasi** dashboard perusahaan, dengan indikator **“🔔 Update (N)”**.
+- Di tabel **Pelamar**, tombol **Preview CV** menampilkan CV alumni langsung di browser (terbaik untuk PDF) tanpa mengunduh.
+
 ---
 
 ## C. Panduan Admin
@@ -184,6 +191,9 @@ Di dashboard admin, buka **Riwayat Pesan** untuk melihat seluruh pesan yang pern
 ### C11. Export Data & Privasi NIK
 - Menu **Export Data** di dashboard admin untuk mengunduh data alumni, lowongan, dan lamaran dalam format **CSV** (bisa dibuka di Excel).
 - Untuk melindungi data pribadi, **NIK alumni di-masking** di tampilan tabel dan saat export (hanya sebagian digit yang tampil, contoh: `623456******1234`).
+
+### C12. Statistik Lebih Lengkap
+Dashboard **Statistik** admin sekarang juga menampilkan **tren lamaran per bulan** (chart garis) dan **lowongan dengan pelamar terbanyak** (chart batang horizontal, top 5).
 
 ## D. FAQ & Troubleshooting
 

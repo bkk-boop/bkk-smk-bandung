@@ -81,6 +81,16 @@ function lowonganCard(l) {
   </article>`;
 }
 
+function openCVPreview(cvLink, nama) {
+  const m = String(cvLink || '').match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (!m) { window.open(cvLink, '_blank'); return; }
+  const previewUrl = `https://drive.google.com/file/d/${m[1]}/preview`;
+  document.getElementById('cvTitle').textContent = `CV — ${nama || 'Alumni'}`;
+  document.getElementById('cvFrame').src = previewUrl;
+  document.getElementById('cvFallback').innerHTML = `Tidak tampil? <a href="${esc(previewUrl)}" target="_blank" rel="noopener">Buka di tab baru</a>. Preview terbaik untuk file PDF.`;
+  document.getElementById('cvModal').classList.add('open');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.getElementById('navToggle');
   if (toggle) toggle.addEventListener('click', () => document.getElementById('navMenu').classList.toggle('open'));

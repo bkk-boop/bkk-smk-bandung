@@ -22,6 +22,7 @@
         <div class="dash-user">
           <span id="userInfo" class="muted"></span>
           <button class="btn btn-sm btn-outline" id="notifPesan" style="display:none;"></button>
+          <button class="btn btn-sm btn-outline" id="notifUpdate" style="display:none;"></button>
           <button class="btn btn-sm btn-outline" id="logoutBtn">Logout</button>
         </div>
       </header>
@@ -36,6 +37,15 @@
     </div>
   </div>
 
+  <div class="modal" id="cvModal">
+    <div class="modal-content" style="max-width:900px;">
+      <button class="modal-close" id="cvModalClose">&times;</button>
+      <h2 id="cvTitle">Preview CV</h2>
+      <iframe id="cvFrame" style="width:100%;height:70vh;border:1px solid var(--border);border-radius:8px;"></iframe>
+      <p class="muted" id="cvFallback"></p>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="js/core.js"></script>
   <script src="js/chart3d.js"></script>
@@ -43,6 +53,7 @@
   <script src="js/dashboard-perusahaan.js"></script>
   <script src="js/dashboard-admin.js"></script>
   <script src="js/pesan-saya.js"></script>
+  <script src="js/notifikasi.js"></script>
   <script src="js/dashboard.js"></script>
 </body>
 </html>

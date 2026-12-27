@@ -136,11 +136,12 @@ function applyPelamarFilter() {
     <tbody>${d.map(x => `<tr>
       <td><strong>${esc(x.alumni.nama)}</strong><br><span class="muted">${esc(x.alumni.jurusan)}</span></td>
       <td>${esc(x.lowongan)}</td>
-      <td><a href="mailto:${esc(x.alumni.email)}">${esc(x.alumni.email)}</a><br>${esc(x.alumni.noHp)}<br><a href="${esc(x.alumni.cvLink)}" target="_blank" rel="noopener">Lihat CV</a></td>
+      <td><a href="mailto:${esc(x.alumni.email)}">${esc(x.alumni.email)}</a><br>${esc(x.alumni.noHp)}<br><button class="btn btn-sm btn-outline" data-cv="${esc(x.alumni.cvLink)}" data-nama="${esc(x.alumni.nama)}">Preview CV</button></td>
       <td>${fmtDate(x.created_at)}</td>
       <td><select data-lamaran="${esc(x.id)}">${STATUS_LAMARAN.map(st => `<option value="${st}" ${x.status === st ? 'selected' : ''}>${st}</option>`).join('')}</select></td>
     </tr>`).join('')}</tbody>
   </table></div>` : '<p class="muted">Tidak ada pelamar yang cocok dengan filter.</p>';
+  box.querySelectorAll('[data-cv]').forEach(btn => btn.addEventListener('click', () => openCVPreview(btn.dataset.cv, btn.dataset.nama)));
   box.querySelectorAll('select[data-lamaran]').forEach(sel => sel.addEventListener('change', async () => {
     const msg = document.getElementById('pelamarMsg');
     try {
