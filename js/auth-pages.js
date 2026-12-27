@@ -74,3 +74,44 @@ if (registerForm) {
     }
   });
 }
+
+const forgotForm = document.getElementById('forgotForm');
+if (forgotForm) {
+  forgotForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = document.getElementById('forgotMsg');
+    try {
+      await api('forgotPassword', { role: forgotForm.role.value, email: forgotForm.email.value });
+      notify(msg, 'Jika email terdaftar, link reset password telah dikirim. Link berlaku 1 jam.', 'success');
+      forgotForm.reset();
+    } catch (err) {
+      notify(msg, err.message, 'danger');
+    }
+  });
+}
+
+const resetForm = document.getElementById('resetForm');
+if (resetForm) {
+  const params = new URLSearchParams(location.search);
+  const token = params.get('token');
+  const role = params.get('role');
+  const msg = document.getElementById('resetMsg');
+  if (!token || !role) {
+    notify(msg, 'Link reset tidak valid. Silakan minta link baru melalui halaman Lupa Password.', 'danger');
+    resetForm.querySelector('button[type="submit"]').disabled = true;
+  }
+  resetForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (resetForm.password.value !== resetForm.konfirmasi.value) {
+      notify(msg, 'Password dan konfirmasi password tidak sama.', 'danger');
+      return;
+    }
+    try {
+      await api('resetPassword', { token, role, password: resetForm.password.value });
+      notify(msg, 'Password berhasil diubah! Mengalihkan ke halaman login...', 'success');
+      setTimeout(() => { location.href = 'login.html'; }, 1500);
+    } catch (err) {
+      notify(msg, err.message, 'danger');
+    }
+  });
+}
