@@ -168,7 +168,7 @@ Akun admin tidak bisa dibuat lewat halaman publik. Admin BKK menambahkan baris b
 
 | Masalah | Solusi |
 |---|---|
-| Lupa password | Hubungi admin BKK untuk reset/buat ulang akun |
+| Lupa password | Klik **Lupa password?** di halaman Login → masukkan email → buka link reset di email Anda (berlaku 1 jam). Jika tidak bisa, hubungi admin BKK |
 | Akun tidak bisa login | Pastikan akun tidak dalam status **nonaktif**; hubungi admin |
 | CV gagal diupload | Pastikan format PDF/DOC/DOCX dan ukuran **maks. 1 MB** |
 | Lowongan tidak tampil di halaman publik | Lowongan masih **pending** — menunggu persetujuan admin |

@@ -37,6 +37,9 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 - Melihat pesan kontak
 - Akun admin dibuat manual di Google Sheet
 
+### Akun & Keamanan
+- Fitur **Lupa Password** self-service: user memasukkan email → sistem kirim **link reset via email** (berlaku 1 jam, single-use) → user buat password baru
+
 ## Struktur Proyek
 
 ```
@@ -46,6 +49,8 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 ├── kontak.html                 # Form kontak
 ├── login.html                  # Login semua role
 ├── register.html               # Registrasi alumni & perusahaan
+├── lupa-password.html          # Permintaan link reset password
+├── reset-password.html         # Halaman buat password baru (dari email)
 ├── dashboard.html              # Dashboard (role-based: alumni/perusahaan/admin)
 ├── assets/
 │   └── logo.png                # Logo BKK SMK PU
