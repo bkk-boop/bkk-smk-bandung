@@ -19,7 +19,8 @@ const ROLES = {
     { id: 'perusahaan', label: 'Data Perusahaan', render: renderAdminPerusahaan },
     { id: 'lamaran', label: 'Rekap Lamaran', render: renderRekapLamaran },
     { id: 'kontak', label: 'Pesan Kontak', render: renderKontak },
-    { id: 'kirimPesan', label: 'Kirim Pesan', render: renderKirimPesan }
+    { id: 'kirimPesan', label: 'Kirim Pesan', render: renderKirimPesan },
+    { id: 'riwayatPesan', label: 'Riwayat Pesan', render: renderRiwayatPesan }
   ]
 };
 

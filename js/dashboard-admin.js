@@ -315,3 +315,25 @@ async function renderKirimPesan(content) {
     content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
   }
 }
+
+async function renderRiwayatPesan(content) {
+  try {
+    const data = await api('getRiwayatPesan');
+    if (!data.length) {
+      content.innerHTML = '<p class="muted">Belum ada pesan yang dikirim.</p>';
+      return;
+    }
+    content.innerHTML = `<div class="table-wrap"><table>
+      <thead><tr><th>Tanggal</th><th>Kepada</th><th>Email</th><th>Subjek</th><th>Pesan</th></tr></thead>
+      <tbody>${data.map(m => `<tr>
+        <td>${fmtDate(m.created_at)}</td>
+        <td>${esc(m.namaUser)}<br><span class="muted">${esc(m.role)}</span></td>
+        <td>${esc(m.email)}</td>
+        <td>${esc(m.subjek)}</td>
+        <td>${esc(m.pesan)}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  } catch (e) {
+    content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
+  }
+}
