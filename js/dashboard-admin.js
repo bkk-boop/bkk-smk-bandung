@@ -134,14 +134,62 @@ async function renderAdminLowongan(content) {
   }
 }
 
+let alumniState = null;
+
 async function renderAdminAlumni(content) {
+  alumniState = { content, q: '', jurusan: '', tahun: '', sort: 'nama-asc', data: [] };
+  content.innerHTML = `
+    <div class="form-msg" id="adminMsg"></div>
+    <div class="filter-bar">
+      <input type="text" id="alumniSearch" placeholder="Cari nama alumni...">
+      <select id="alumniJurusan"><option value="">Semua Jurusan</option>${JURUSAN_LIST.map(j => `<option value="${j}">${j}</option>`).join('')}</select>
+      <select id="alumniTahun"><option value="">Semua Tahun</option></select>
+      <select id="alumniSort">
+        <option value="nama-asc">Nama: A → Z</option>
+        <option value="nama-desc">Nama: Z → A</option>
+        <option value="tahun-asc">Tahun Lulus: Terlama → Terbaru</option>
+        <option value="tahun-desc">Tahun Lulus: Terbaru → Terlama</option>
+      </select>
+    </div>
+    <div id="alumniTableBox"><p class="muted">Memuat...</p></div>`;
+  document.getElementById('alumniSearch').addEventListener('input', e => { alumniState.q = e.target.value; applyAlumniFilter(); });
+  document.getElementById('alumniJurusan').addEventListener('change', e => { alumniState.jurusan = e.target.value; applyAlumniFilter(); });
+  document.getElementById('alumniTahun').addEventListener('change', e => { alumniState.tahun = e.target.value; applyAlumniFilter(); });
+  document.getElementById('alumniSort').addEventListener('change', e => { alumniState.sort = e.target.value; applyAlumniFilter(); });
+  await loadAlumniData();
+}
+
+async function loadAlumniData() {
   try {
-    const data = await api('getAlumni');
-    content.innerHTML = `<div class="form-msg" id="adminMsg"></div>` + userTable(data, 'alumni');
-    bindUserActions(data, 'alumni', () => renderAdminAlumni(content));
+    alumniState.data = await api('getAlumni');
+    const years = [...new Set(alumniState.data.map(a => String(a.lulusTahun || '')))].filter(Boolean).sort();
+    document.getElementById('alumniTahun').innerHTML = '<option value="">Semua Tahun</option>' + years.map(y => `<option value="${esc(y)}" ${alumniState.tahun === y ? 'selected' : ''}>${esc(y)}</option>`).join('');
+    applyAlumniFilter();
   } catch (e) {
-    content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
+    alumniState.content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
   }
+}
+
+function applyAlumniFilter() {
+  const s = alumniState;
+  const q = s.q.toLowerCase();
+  let d = s.data.filter(a => {
+    const matchNama = !q || String(a.nama || '').toLowerCase().includes(q);
+    const matchJurusan = !s.jurusan || a.jurusan === s.jurusan;
+    const matchTahun = !s.tahun || String(a.lulusTahun) === s.tahun;
+    return matchNama && matchJurusan && matchTahun;
+  });
+  const [key, dir] = s.sort.split('-');
+  d.sort((a, b) => {
+    const cmp = key === 'nama'
+      ? String(a.nama || '').localeCompare(String(b.nama || ''), 'id')
+      : String(a.lulusTahun || '').localeCompare(String(b.lulusTahun || ''), 'id', { numeric: true });
+    return dir === 'asc' ? cmp : -cmp;
+  });
+  document.getElementById('alumniTableBox').innerHTML = d.length
+    ? userTable(d, 'alumni')
+    : '<p class="muted">Tidak ada alumni yang cocok dengan filter.</p>';
+  bindUserActions(d, 'alumni', loadAlumniData);
 }
 
 async function renderAdminPerusahaan(content) {
