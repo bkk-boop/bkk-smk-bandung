@@ -5,12 +5,14 @@ const ROLES = {
     { id: 'lowongan', label: 'Lowongan Kerja', render: renderAlumniLowongan },
     { id: 'lamaran', label: 'Lamaran Saya', render: renderAlumniLamaran },
     { id: 'pesanSaya', label: 'Pesan Saya', render: renderPesanSaya },
+    { id: 'notifikasi', label: 'Notifikasi', render: renderNotifikasi },
     { id: 'profil', label: 'Profil Saya', render: renderProfil }
   ],
   perusahaan: [
     { id: 'lowongan', label: 'Lowongan Saya', render: renderPerusahaanLowongan },
     { id: 'pelamar', label: 'Pelamar', render: renderPelamar },
     { id: 'pesanSaya', label: 'Pesan Saya', render: renderPesanSaya },
+    { id: 'notifikasi', label: 'Notifikasi', render: renderNotifikasi },
     { id: 'profil', label: 'Profil Perusahaan', render: renderProfil }
   ],
   admin: [
@@ -76,6 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (session.role === 'alumni' || session.role === 'perusahaan') {
     const notif = document.getElementById('notifPesan');
+    const notifUpdate = document.getElementById('notifUpdate');
     const refreshNotif = () => {
       api('getJumlahPesanBaru').then(res => {
         if (res.unread > 0) {
@@ -86,13 +89,41 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }).catch(() => {});
     };
+    const refreshNotifUpdate = () => {
+      api('getJumlahNotifBaru').then(res => {
+        if (res.unread > 0) {
+          notifUpdate.style.display = '';
+          notifUpdate.textContent = `🔔 Update (${res.unread})`;
+        } else {
+          notifUpdate.style.display = 'none';
+        }
+      }).catch(() => {});
+    };
     notif.addEventListener('click', () => {
       const item = items.find(i => i.id === 'pesanSaya');
       if (item && item.el) item.el.click();
     });
+    notifUpdate.addEventListener('click', () => {
+      const item = items.find(i => i.id === 'notifikasi');
+      if (item && item.el) item.el.click();
+    });
     window.refreshNotifPesan = refreshNotif;
+    window.refreshNotifUpdate = refreshNotifUpdate;
     refreshNotif();
+    refreshNotifUpdate();
   }
+
+  const cvModal = document.getElementById('cvModal');
+  document.getElementById('cvModalClose').addEventListener('click', () => {
+    cvModal.classList.remove('open');
+    document.getElementById('cvFrame').src = '';
+  });
+  cvModal.addEventListener('click', e => {
+    if (e.target === cvModal) {
+      cvModal.classList.remove('open');
+      document.getElementById('cvFrame').src = '';
+    }
+  });
 });
 
 // ===== Form lowongan bersama (perusahaan & admin) =====

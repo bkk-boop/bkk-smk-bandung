@@ -19,6 +19,7 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 - Edit profil & upload ulang CV
 - Melihat lowongan dan **melamar langsung lewat website** (data + CV otomatis terkirim)
 - Rekomendasi lowongan yang cocok dengan jurusan alumni di dashboard
+- Notifikasi update status lamaran di dashboard
 - Memantau status lamaran (dikirim → dilihat → diproses → diterima/ditolak)
 
 ### Perusahaan
@@ -27,6 +28,8 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 - Lowongan tayang setelah **disetujui admin** (pending → disetujui/ditolak)
 - Kelola lowongan sendiri (edit, tutup, hapus)
 - Melihat pelamar: filter (nama, jurusan, status lamaran) & sorting (nama, tanggal) + mengupdate status lamaran
+- Notifikasi approval lowongan & pelamar baru di dashboard
+- Preview CV langsung di browser di tabel pelamar
 - Notifikasi email otomatis
 
 ### Admin
@@ -40,6 +43,7 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 - Kirim Pesan: admin dapat mengirim pesan via email ke alumni atau perusahaan
 - Riwayat Pesan: admin dapat melihat seluruh pesan yang pernah dikirim ke alumni/perusahaan
 - Export Data: unduh data alumni, lowongan, dan lamaran sebagai CSV (Excel) — NIK di-masking
+- Statistik lebih lengkap: tren lamaran per bulan & lowongan dengan pelamar terbanyak
 - Pesan Saya (alumni & perusahaan): pesan dari admin muncul di dashboard + indikator jumlah pesan baru di bagian atas dashboard
 - Privasi: NIK alumni di-masking di tampilan tabel dan saat export data
 - Akun admin dibuat manual di Google Sheet

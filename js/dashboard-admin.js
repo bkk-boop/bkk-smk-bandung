@@ -17,6 +17,10 @@ async function renderStatistik(content) {
       <div class="grid-2">
         <div class="chart-box"><h3>Alumni per Jurusan</h3><div id="chartJurusan3d"></div></div>
         <div class="chart-box"><h3>Alumni per Tahun Lulus</h3><div id="chartTahun3d"></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="chart-box"><h3>Tren Lamaran per Bulan</h3><canvas id="chartTren"></canvas></div>
+        <div class="chart-box"><h3>Lowongan dengan Pelamar Terbanyak</h3><canvas id="chartTop"></canvas></div>
       </div>`;
 
     const colors = ['#1d4ed8', '#f59e0b', '#16a34a', '#dc2626', '#64748b', '#4338ca'];
@@ -59,6 +63,25 @@ async function renderStatistik(content) {
     const tahunPalette = {};
     tahunLabels.forEach((t, i) => { tahunPalette[t] = TAHUN_COLORS[i % TAHUN_COLORS.length]; });
     renderChart3D(document.getElementById('chartTahun3d'), tahunLabels, tahunLabels.map(t => perTahun[t]), tahunPalette);
+
+    const bulanLabels = Object.keys(s.lamaranPerBulan || {}).sort();
+    new Chart(document.getElementById('chartTren'), {
+      type: 'line',
+      data: {
+        labels: bulanLabels,
+        datasets: [{ label: 'Lamaran', data: bulanLabels.map(b => s.lamaranPerBulan[b]), borderColor: '#1d4ed8', backgroundColor: 'rgba(29,78,216,0.1)', fill: true, tension: 0.3 }]
+      },
+      options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+    });
+    const top = s.topLowongan || [];
+    new Chart(document.getElementById('chartTop'), {
+      type: 'bar',
+      data: {
+        labels: top.map(t => t.posisi),
+        datasets: [{ label: 'Pelamar', data: top.map(t => t.jumlah), backgroundColor: '#16a34a' }]
+      },
+      options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }
+    });
   } catch (e) {
     content.innerHTML = `<p class="alert alert-danger">${esc(e.message)}</p>`;
   }
