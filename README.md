@@ -46,6 +46,7 @@ Dibangun dengan **HTML, CSS, dan JavaScript murni** (tanpa framework), di-deploy
 - Statistik lebih lengkap: tren lamaran per bulan & lowongan dengan pelamar terbanyak
 - Pesan Saya (alumni & perusahaan): pesan dari admin muncul di dashboard + indikator jumlah pesan baru di bagian atas dashboard
 - Privasi: NIK alumni di-masking di tampilan tabel dan saat export data
+- Keamanan login: hash password dengan **salt unik** + **rate limiting** (5 gagal → kunci 15 menit) + **migrasi otomatis** hash lama (patch backend: `docs/keamanan-login-backend.md`)
 - Akun admin dibuat manual di Google Sheet
 
 ### Akun & Keamanan
